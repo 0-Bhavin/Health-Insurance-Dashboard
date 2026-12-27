@@ -1,0 +1,33 @@
+table Insurer
+	lineageTag: bf10801e-0ed5-425e-9fe6-463a23247c9f
+
+	column insurer
+		dataType: string
+		lineageTag: 924d5605-ea4b-4e22-90ef-c236a2301ac5
+		summarizeBy: none
+		sourceColumn: insurer
+
+		annotation SummarizationSetBy = Automatic
+
+	column insurer_type
+		dataType: string
+		lineageTag: 16f832c5-f24f-49c9-b008-3022c3bc002d
+		summarizeBy: none
+		sourceColumn: insurer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Insurer = m
+		mode: import
+		source =
+				let
+				    Source = Claims,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"insurer", "insurer_type"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

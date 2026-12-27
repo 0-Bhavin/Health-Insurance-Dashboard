@@ -1,0 +1,52 @@
+table Repud
+	lineageTag: 8c5e6409-b781-4eba-98e0-b1eb20bb5271
+
+	column insurer
+		dataType: string
+		lineageTag: 7f508373-fb39-45cf-95f4-f3926c4fdb27
+		summarizeBy: none
+		sourceColumn: insurer
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: bf83ac81-6cd1-47bd-b2d5-16833692dc10
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column claims_decided
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f50ce5b-64e8-40fd-b932-7d802516796b
+		summarizeBy: sum
+		sourceColumn: claims_decided
+
+		annotation SummarizationSetBy = Automatic
+
+	column repudiated_pct
+		dataType: double
+		lineageTag: b0ec363e-0f20-4bdb-8d41-c891a1dda9cc
+		summarizeBy: sum
+		sourceColumn: repudiated_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Repud = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\praja\Downloads\health_repudiations_2024_25.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"insurer", type text}, {"financial_year", type text}, {"claims_decided", Int64.Type}, {"repudiated_pct", type number}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

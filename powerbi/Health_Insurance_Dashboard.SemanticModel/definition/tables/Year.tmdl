@@ -1,0 +1,25 @@
+table Year
+	lineageTag: 8826cba4-1a9c-419c-9480-7d21aae76d3d
+
+	column financial_year
+		dataType: string
+		lineageTag: 75c12bd1-c3d5-47d7-9392-cea530d708e4
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Year = m
+		mode: import
+		source =
+				let
+				    Source = Claims,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"financial_year"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Other Columns")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,85 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 471.41880613513649,
+            "y": 282.78051195989536
+          },
+          "nodeIndex": "Repud",
+          "nodeLineageTag": "8c5e6409-b781-4eba-98e0-b1eb20bb5271",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 819.04576793984313,
+            "y": 53.808566937228342
+          },
+          "nodeIndex": "Insurer",
+          "nodeLineageTag": "bf10801e-0ed5-425e-9fe6-463a23247c9f",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 537.54817936318318,
+            "y": 0
+          },
+          "nodeIndex": "Year",
+          "nodeLineageTag": "8826cba4-1a9c-419c-9480-7d21aae76d3d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 952.04576793984324,
+            "y": 129.39025597994768
+          },
+          "nodeIndex": "_measures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 151,
+            "y": 6.75
+          },
+          "nodeIndex": "Claims",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 98.497326758076284,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

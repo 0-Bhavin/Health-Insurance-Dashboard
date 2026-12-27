@@ -1,0 +1,12 @@
+relationship b30117ee-df75-34d2-7c79-6aedf73787dc
+	fromColumn: Repud.insurer
+	toColumn: Insurer.insurer
+
+relationship Claims_Insurer
+	fromColumn: Claims.insurer
+	toColumn: Insurer.insurer
+
+relationship Claims_Year
+	fromColumn: Claims.financial_year
+	toColumn: Year.financial_year
+

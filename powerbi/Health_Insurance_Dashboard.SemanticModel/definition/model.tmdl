@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Repud","Claims","Insurer","Year"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Repud
+ref table Claims
+ref table Insurer
+ref table Year
+ref table _measures
+
+ref cultureInfo en-US
+

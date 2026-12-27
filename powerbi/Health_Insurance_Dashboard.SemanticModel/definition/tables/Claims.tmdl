@@ -1,0 +1,97 @@
+table Claims
+	lineageTag: e11dd9a6-f4e0-45f0-8fc2-b73d4872e039
+
+	column insurer
+		dataType: string
+		lineageTag: d012d456-f69b-423d-b9d3-b6085a7b8eb0
+		summarizeBy: none
+		sourceColumn: insurer
+
+		annotation SummarizationSetBy = Automatic
+
+	column insurer_type
+		dataType: string
+		lineageTag: ad279a7f-9586-4ba8-abe2-6cf968ef870b
+		summarizeBy: none
+		sourceColumn: insurer_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column financial_year
+		dataType: string
+		lineageTag: 34475a7e-e224-42f7-a7bd-abed0a41697a
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column complaints_per_10k
+		dataType: double
+		lineageTag: 52135919-518c-45de-b17e-89cbc155412b
+		summarizeBy: sum
+		sourceColumn: complaints_per_10k
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column settled_count_pct
+		dataType: double
+		lineageTag: a7976883-874a-4333-bf8e-08b80e3bbd68
+		summarizeBy: sum
+		sourceColumn: settled_count_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column settled_amount_pct
+		dataType: double
+		lineageTag: 58b230ed-1561-4c0f-bcfc-de0ab89308e9
+		summarizeBy: sum
+		sourceColumn: settled_amount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column icr_pct
+		dataType: double
+		lineageTag: 105bd7e9-e29e-44d3-a1b3-f023ccd0ec67
+		summarizeBy: sum
+		sourceColumn: icr_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column count_basis
+		dataType: string
+		lineageTag: 03a91df3-6699-43a1-aca3-2624fd98d0e3
+		summarizeBy: none
+		sourceColumn: count_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_basis
+		dataType: string
+		lineageTag: c991e168-4c4d-46d2-8fb8-9d48cf293ce0
+		summarizeBy: none
+		sourceColumn: amount_basis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Claims = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\praja\Downloads\health_claims_insurer_year.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"insurer", type text}, {"insurer_type", type text}, {"financial_year", type text}, {"complaints_per_10k", type number}, {"settled_count_pct", type number}, {"settled_amount_pct", type number}, {"icr_pct", type number}, {"count_basis", type text}, {"amount_basis", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

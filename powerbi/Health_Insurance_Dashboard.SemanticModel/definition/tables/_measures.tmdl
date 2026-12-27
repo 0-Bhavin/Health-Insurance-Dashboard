@@ -1,0 +1,131 @@
+table _measures
+	lineageTag: 2b1ee31b-c759-45b6-b523-9fe5fba35e01
+
+	measure 'Settled by Count' = DIVIDE ( AVERAGE ( Claims[settled_count_pct] ), 100 )
+		formatString: 0.00%
+		lineageTag: 10d5e69c-d8f1-457b-8c9f-cf4c54823da8
+
+	measure 'Settled by Amount' = DIVIDE ( AVERAGE ( Claims[settled_amount_pct] ), 100 )
+		formatString: 0.00%
+		lineageTag: bd81db7b-c9a8-4ac7-b093-d71634de82ea
+
+	measure 'Median by Count' = DIVIDE ( MEDIAN ( Claims[settled_count_pct] ), 100 )
+		formatString: 0.00%
+		lineageTag: d4ca65f1-d2ff-4b6a-9eda-944f4dd6f96d
+
+	measure 'Median by Amount' = ```
+			DIVIDE ( MEDIAN ( Claims[settled_amount_pct] ), 100 )
+			
+			```
+		formatString: 0.00%
+		lineageTag: 1a12f5ae-db04-43c2-9d06-8eaa69936aba
+
+	measure 'Gap pts' =
+			
+			AVERAGEX (
+			    FILTER ( Claims,
+			        NOT ISBLANK ( Claims[settled_count_pct] )
+			            && NOT ISBLANK ( Claims[settled_amount_pct] ) ),
+			    Claims[settled_count_pct] - Claims[settled_amount_pct] )
+		formatString: 0.0
+		lineageTag: 7caceaa5-d439-4ac9-998f-e015dc17021f
+
+	measure 'Insurers Below 90' =
+			
+			COUNTROWS ( FILTER ( Claims,
+			    NOT ISBLANK ( Claims[settled_count_pct] ) && Claims[settled_count_pct] < 90 ) )
+		formatString: 0
+		lineageTag: 8d711dd9-3498-4629-885a-04e29f348c48
+
+	measure 'Insurers Gap 5 Plus' =
+			
+			COUNTROWS ( FILTER ( VALUES ( Insurer[insurer] ), [Gap pts] >= 5 ) )
+		formatString: 0
+		lineageTag: c18f2d84-a850-4630-8ed2-40431b1d39b8
+
+	measure 'Like for Like Count' =
+			
+			AVERAGEX (
+			    FILTER ( VALUES ( Insurer[insurer] ),
+			        CALCULATE ( COUNT ( Claims[settled_count_pct] ), REMOVEFILTERS ( Year ) ) = 3 ),
+			    [Settled by Count] )
+		formatString: 0.00%
+		lineageTag: f53677e3-b100-469d-8154-46998a55c085
+
+	measure 'Like for Like Amount' =
+			
+			AVERAGEX (
+			    FILTER ( VALUES ( Insurer[insurer] ),
+			        CALCULATE ( COUNT ( Claims[settled_amount_pct] ), REMOVEFILTERS ( Year ) ) = 3 ),
+			    [Settled by Amount] )
+		formatString: 0.00%
+		lineageTag: a8ad462f-bc0d-49b3-8b71-9badf0b114f5
+
+	measure 'Rejected Claims' =
+			
+			SUMX ( Repud, Repud[claims_decided] * Repud[repudiated_pct] / 100 )
+		formatString: #,0
+		lineageTag: 842708a0-4ac8-49f9-ad38-67fdae36a819
+
+	measure 'Rejection Rate' = DIVIDE ( [Rejected Claims], SUM ( Repud[claims_decided] ) )
+		formatString: 0.00%
+		lineageTag: a16cd3db-c349-4617-8e27-d3b7f4c04ce5
+
+	measure 'Share of Rejections' =
+			
+			DIVIDE ( [Rejected Claims], CALCULATE ( [Rejected Claims], REMOVEFILTERS ( Insurer ) ) )
+		formatString: 0.00%
+		lineageTag: 3694c7fd-2ca5-4a0c-856f-31e43bb210a7
+
+	measure 'Excess Rejections' =
+			
+			VAR Peer = CALCULATE ( [Rejection Rate], REMOVEFILTERS ( Insurer ) )
+			RETURN
+			SUMX ( VALUES ( Insurer[insurer] ),
+			    VAR Gap = CALCULATE ( [Rejection Rate] ) - Peer
+			    RETURN MAX ( Gap, 0 ) * CALCULATE ( SUM ( Repud[claims_decided] ) ) )
+		formatString: #,0
+		lineageTag: 9d9639b2-e6dc-47fe-9bba-66bb09d73618
+
+	measure Action =
+			
+			VAR C = [Settled by Count]
+			VAR G = [Gap pts]
+			RETURN
+			SWITCH ( TRUE (),
+			    ISBLANK ( C ), BLANK (),
+			    C < 0.9 && G >= 5, "Both checks",
+			    C < 0.9, "Pre-check claim",
+			    G >= 5, "Check deductions",
+			    ISBLANK ( G ), "No amount data",
+			    "Standard" )
+		lineageTag: 4a334d6c-5338-46de-9d78-3f1ddba401fc
+
+	measure 'Action Colour' =
+			
+			SWITCH ( [Action], "Both checks", "#B91C1C", "Pre-check claim", "#B91C1C",
+			    "Check deductions", "#B45309", "#94A3B8" )
+		lineageTag: 0885b499-4e14-4ff1-a4ba-5bf549b5dcfa
+
+	measure 'Count Colour' = IF ( [Settled by Count] < 0.9, "#B91C1C", "#0F766E" )
+		lineageTag: c93465a5-0860-4860-acab-11a9a7492e7b
+
+	measure 'Gap Colour' = IF ( [Gap pts] >= 5, "#B45309", "#94A3B8" )
+		lineageTag: b13cb84f-74b8-4798-afcd-dabd4ef893d4
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 63d491e0-8ab4-4273-abb0-3531eb41f72f
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 82651fa46c9e468687bf73acc38ae7e7
+
