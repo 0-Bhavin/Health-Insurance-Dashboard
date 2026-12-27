@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "t3",
+  "position": {
+    "x": 856,
+    "y": 216,
+    "z": 8,
+    "width": 400,
+    "height": 480,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "financial_year"
+                }
+              },
+              "queryRef": "Claims.financial_year",
+              "nativeQueryRef": "financial_year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "count_basis"
+                }
+              },
+              "queryRef": "Claims.count_basis",
+              "nativeQueryRef": "count_basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Claims"
+                    }
+                  },
+                  "Property": "amount_basis"
+                }
+              },
+              "queryRef": "Claims.amount_basis",
+              "nativeQueryRef": "amount_basis"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Claims"
+                        }
+                      },
+                      "Property": "complaints_per_10k"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(Claims.complaints_per_10k)",
+              "nativeQueryRef": "complaints_per_10k"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basis and complaints'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
