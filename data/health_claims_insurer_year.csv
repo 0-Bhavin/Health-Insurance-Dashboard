@@ -1,0 +1,61 @@
+insurer,insurer_type,financial_year,complaints_per_10k,settled_count_pct,settled_amount_pct,icr_pct,count_basis,amount_basis
+Aditya Birla Health,Standalone health insurer,2023-24,22.415,95.6405,76.4842,72.9832,audited,filed
+Aditya Birla Health,Standalone health insurer,2024-25,15.9316,95.9394,87.5069,75.9665656641164,audited,filed
+Aditya Birla Health,Standalone health insurer,2025-26,16.8226,97.2563,91.1251,78.6,filed,filed
+Bajaj General,General insurer (private),2023-24,,96.229,96.1002,88.8652,filed,filed
+Bajaj General,General insurer (private),2024-25,,97.3945,96.9272,90.005017560512,filed,filed
+Bajaj General,General insurer (private),2025-26,,96.2102,,90.02,filed,
+Care Health,Standalone health insurer,2023-24,40.1484,92.813,86.9461,59.2838,audited,filed
+Care Health,Standalone health insurer,2024-25,47.1614,96.8503,92.3858,65.09714179560684,audited,filed
+Care Health,Standalone health insurer,2025-26,42.1921,97.0693,93.9014,70.81,filed,filed
+Cholamandalam MS,General insurer (private),2024-25,,83.5701,,86.6324553453601,filed,
+Cholamandalam MS,General insurer (private),2025-26,,87.163,88.0323,100.55,filed,filed
+Galaxy Health,Standalone health insurer,2025-26,28.5714,90.4416,84.8373,,filed,filed
+Generali Central,General insurer (private),2024-25,,94.76,,99.44965355234513,filed,
+Generali Central,General insurer (private),2025-26,,93.9348,94.3974,94.96,filed,filed
+HDFC ERGO,General insurer (private),2023-24,,97.217,96.368,85.6468,filed,filed
+HDFC ERGO,General insurer (private),2024-25,,97.4738,89.8893,87.0404280622121,filed,filed
+HDFC ERGO,General insurer (private),2025-26,,97.7973,96.8875,88.42,filed,filed
+ICICI Lombard,General insurer (private),2023-24,,86.8591,,82.5677,filed,
+ICICI Lombard,General insurer (private),2024-25,,85.4344,83.2815,85.5337007275704,filed,filed
+ICICI Lombard,General insurer (private),2025-26,,94.3427,90.8849,80.49,filed,filed
+IFFCO Tokio,General insurer (private),2023-24,,,88.2393,,,filed
+IFFCO Tokio,General insurer (private),2024-25,,,,85.31227468354264,,
+IFFCO Tokio,General insurer (private),2025-26,,83.7254,,93.77,filed,
+IndusInd General,General insurer (private),2024-25,,,,97.09635218078594,,
+IndusInd General,General insurer (private),2025-26,,87.9961,,91.07,filed,
+Liberty General,General insurer (private),2023-24,,,93.2777,,,filed
+Liberty General,General insurer (private),2024-25,,,,92.99,,
+Liberty General,General insurer (private),2025-26,,93.695,,97.18,filed,
+ManipalCigna,Standalone health insurer,2023-24,25.8455,,,,,
+ManipalCigna,Standalone health insurer,2024-25,26.2466,93.7117,,73.31292322002322,audited,
+ManipalCigna,Standalone health insurer,2025-26,45.6605,95.8676,73.1645,86.46,filed,filed
+National Insurance,General insurer (public sector),2024-25,,,,95.76930967086965,,
+National Insurance,General insurer (public sector),2025-26,,93.5193,95.2319,94.2369,filed,filed
+New India Assurance,General insurer (public sector),2024-25,,,,101.28179453169636,,
+New India Assurance,General insurer (public sector),2025-26,,97.1525,,99.5165,filed,
+Niva Bupa,Standalone health insurer,2023-24,39.4904,92.0202,85.8479,59.4301,audited,filed
+Niva Bupa,Standalone health insurer,2024-25,43.8614,92.5482,85.0071,61.63479869183352,audited,filed
+Niva Bupa,Standalone health insurer,2025-26,29.3802,94.5425,87.8522,68.55,filed,filed
+Oriental Insurance,General insurer (public sector),2024-25,,,,103.7672471710717,,
+Oriental Insurance,General insurer (public sector),2025-26,,90.1433,,108.1103,filed,
+Royal Sundaram,General insurer (private),2023-24,,90.8464,92.6373,94.9535,filed,filed
+Royal Sundaram,General insurer (private),2024-25,,89.8879,92.3275,97.19740147988632,filed,filed
+Royal Sundaram,General insurer (private),2025-26,,89.3958,94.0839,97.12,filed,filed
+SBI General,General insurer (private),2023-24,,98.0326,99.7138,98.0912,filed,filed
+SBI General,General insurer (private),2024-25,,96.3539,95.3828,94.20068694417893,filed,filed
+SBI General,General insurer (private),2025-26,,94.4638,93.7408,84.95,filed,filed
+Star Health,Standalone health insurer,2023-24,53.4931,85.4816,84.9034,66.8105,audited,filed
+Star Health,Standalone health insurer,2024-25,52.6731,86.4238,85.997,70.53223666163689,audited,filed
+Star Health,Standalone health insurer,2025-26,54.132,91.2988,88.4103,68.46,filed,filed
+Tata AIG,General insurer (private),2023-24,,91.926,88.3288,83.1347,filed,filed
+Tata AIG,General insurer (private),2024-25,,88.3554,87.4908,80.65268426928256,filed,filed
+Tata AIG,General insurer (private),2025-26,,90.0503,87.7176,74.52,filed,filed
+United India,General insurer (public sector),2024-25,,,,100.08933626533307,,
+United India,General insurer (public sector),2025-26,,96.5382,97.2504,,filed,filed
+Universal Sompo,General insurer (private),2024-25,,,,96.40505170021385,,
+Universal Sompo,General insurer (private),2025-26,,84.7651,72.1084,94.35,filed,filed
+Zuno General,General insurer (private),2024-25,,94.5188,,96.1456114866943,filed,
+Zuno General,General insurer (private),2025-26,,92.8778,91.016,95.96,filed,filed
+Zurich Kotak,General insurer (private),2024-25,,92.0657,,70.69,filed,
+Zurich Kotak,General insurer (private),2025-26,,92.5282,92.1673,83.54,filed,filed
